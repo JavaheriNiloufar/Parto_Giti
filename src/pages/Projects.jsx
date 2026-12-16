@@ -1,4 +1,4 @@
-import { projects } from "../data/site.js";
+import { projects, publicUrl } from "../data/site.js";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { LocaleLink } from "../components/LocaleLink.jsx";
@@ -32,7 +32,7 @@ export function Projects() {
         <div className="card-grid">
           {projects.map((project) => (
             <article className="info-card static" key={project.id}>
-              {project.image && <img src={project.image} alt="" />}
+              {project.image && <img src={publicUrl(project.image)} alt="" />}
               <p className="eyebrow">{[project.year, text(project.location, lang)].filter(Boolean).join(" · ")}</p>
               <h2>{text(project.title, lang)}</h2>
               <p>{text(project.summary, lang)}</p>

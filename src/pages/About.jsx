@@ -1,3 +1,4 @@
+import { publicUrl } from "../data/site.js";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { LocaleLink } from "../components/LocaleLink.jsx";
@@ -27,7 +28,7 @@ export function About() {
       </div>
       <aside>
         <figure>
-          <img src="/images/infrastructure.jpg" alt={copy.image.lines} />
+          <img src={publicUrl("/images/infrastructure.jpg")} alt={copy.image.lines} />
         </figure>
         <div className="aside-note">
           <h2>{copy.about.asideTitle}</h2>

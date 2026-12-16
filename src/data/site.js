@@ -54,6 +54,11 @@ export const equipmentIcons = {
 // Add a project only after it has been verified. Do not insert sample work.
 export const projects = [];
 
+export function publicUrl(path) {
+  if (!path || /^https?:\/\//.test(path)) return path || "";
+  return `${import.meta.env.BASE_URL}${String(path).replace(/^\//, "")}`;
+}
+
 export function localizePath(path, lang) {
   const [pathname, search] = String(path).split("?");
   const bare = pathname.replace(/^\/fa(?=\/|$)/, "") || "/";

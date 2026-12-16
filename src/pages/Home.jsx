@@ -1,4 +1,4 @@
-import { serviceIcons, serviceIds } from "../data/site.js";
+import { publicUrl, serviceIcons, serviceIds } from "../data/site.js";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
 import { Icon } from "../components/Icon.jsx";
@@ -26,7 +26,7 @@ export function Home() {
           </div>
         </div>
         <figure className="hero-figure">
-          <img src="/images/solar-field.jpg" alt={copy.image.field} />
+          <img src={publicUrl("/images/solar-field.jpg")} alt={copy.image.field} />
           <figcaption>{copy.image.fieldLabel}</figcaption>
         </figure>
       </section>
@@ -52,7 +52,7 @@ export function Home() {
           </LocaleLink>
         </div>
         <figure className="solar-figure">
-          <img src="/images/solar-detail.jpg" alt={copy.image.detail} />
+          <img src={publicUrl("/images/solar-detail.jpg")} alt={copy.image.detail} />
         </figure>
       </section>
 
