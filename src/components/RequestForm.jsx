@@ -1,79 +1,53 @@
 import { useRef, useState } from "react";
-import { formsConfigured } from "../config/forms.js";
+import { company } from "../data/site.js";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
-import { submitFormspree } from "../lib/formSubmit.js";
 
-export function RequestForm({
-  formType,
-  children,
-  canSubmit,
-  collect,
-  submitLabel,
-  onAnother,
-  resetOnSuccess = false,
-}) {
-  const { copy, lang } = useLanguage();
+function formatMailBody(formType, record) {
+  const lines = Object.entries(record)
+    .filter(([key, value]) => key !== "_gotcha" && String(value).trim())
+    .map(([key, value]) => `${key}: ${value}`);
+  return [`type: ${formType}`, ...lines].join("\n");
+}
+
+export function RequestForm({ formType, children, canSubmit, collect, submitLabel, onAnother }) {
+  const { copy } = useLanguage();
   const [error, setError] = useState("");
-  const [status, setStatus] = useState("idle");
-  const [reference, setReference] = useState("");
-  const submitting = useRef(false);
+  const [opened, setOpened] = useState(false);
+  const opening = useRef(false);
 
-  async function onSubmit(event) {
+  function onSubmit(event) {
     event.preventDefault();
-    if (submitting.current || status === "loading") return;
+    if (opening.current) return;
     if (!canSubmit()) {
       setError(copy.form.required);
       return;
     }
-    if (!formsConfigured) {
-      setError(copy.form.notConfigured);
+    if (!company.email) {
+      setError(copy.form.error);
       return;
     }
 
     const record = collect();
-    const referenceId = `PG-${Date.now().toString(36).toUpperCase()}`;
-    const payload = {
-      ...record,
-      form_type: formType,
-      reference: referenceId,
-      language: lang,
-      _subject: `${formType} · ${record.name || "Parto Giti"} · ${referenceId}`,
-      _replyto: record.email,
-    };
-
-    submitting.current = true;
-    setStatus("loading");
+    opening.current = true;
     setError("");
 
-    try {
-      await submitFormspree(payload);
-      setReference(referenceId);
-      setStatus("success");
-      if (resetOnSuccess) {
-        event.target.reset?.();
-      }
-    } catch (err) {
-      setStatus("error");
-      if (err.code === "FORMS_NOT_CONFIGURED") setError(copy.form.notConfigured);
-      else setError(copy.form.error);
-    } finally {
-      submitting.current = false;
-    }
+    const subject = encodeURIComponent(`${formType} · ${record.name || "Parto Giti"}`);
+    const body = encodeURIComponent(formatMailBody(formType, record));
+    window.location.href = `mailto:${company.email}?subject=${subject}&body=${body}`;
+
+    setOpened(true);
+    opening.current = false;
   }
 
-  if (status === "success") {
+  if (opened) {
     return (
       <div className="form-success" role="status">
-        <h2>{copy.form.successTitle}</h2>
-        <p>
-          {copy.form.successText} <strong>{reference}</strong>
-        </p>
+        <p>{copy.form.mailOpened}</p>
         <button
           className="btn ghost"
           type="button"
           onClick={() => {
-            setStatus("idle");
-            setReference("");
+            setOpened(false);
             onAnother?.();
           }}
         >
@@ -91,13 +65,8 @@ export function RequestForm({
           {error}
         </p>
       )}
-      {!formsConfigured && (
-        <p className="form-note quiet" role="status">
-          {copy.form.setupNote}
-        </p>
-      )}
-      <button className="btn" type="submit" disabled={status === "loading" || !formsConfigured}>
-        {status === "loading" ? copy.form.sending : submitLabel}
+      <button className="btn" type="submit">
+        {submitLabel}
       </button>
     </form>
   );

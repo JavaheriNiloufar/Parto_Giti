@@ -1,7 +1,9 @@
 import { useMemo, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
+import { buildProformaQuotationMessage } from "../lib/quotationWhatsApp.js";
 import { Modal } from "./Modal.jsx";
-import { RequestForm, TextField } from "./RequestForm.jsx";
+import { TextField } from "./RequestForm.jsx";
+import { WhatsAppQuotationForm } from "./WhatsAppQuotationForm.jsx";
 
 const empty = {
   name: "",
@@ -40,10 +42,8 @@ export function ProformaModal({ open, product, onClose }) {
         <span>{copy.equipment.selectedProduct}</span>
         <strong>{productLabel}</strong>
       </div>
-      <RequestForm
-        formType="proforma"
+      <WhatsAppQuotationForm
         submitLabel={copy.equipment.proformaSubmit}
-        resetOnSuccess
         onAnother={() => setForm(empty)}
         canSubmit={() =>
           form.name.trim() &&
@@ -52,19 +52,17 @@ export function ProformaModal({ open, product, onClose }) {
           form.quantity.trim() &&
           !form._gotcha
         }
-        collect={() => ({
-          name: form.name.trim(),
-          company: form.company.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          product_id: product.id,
-          product_name: productLabel,
-          product_group: product.groupId,
-          quantity: form.quantity.trim(),
-          description: form.details.trim(),
-          language: lang,
-          _gotcha: form._gotcha,
-        })}
+        buildMessage={() =>
+          buildProformaQuotationMessage(lang, {
+            name: form.name.trim(),
+            company: form.company,
+            email: form.email.trim(),
+            phone: form.phone.trim(),
+            product: productLabel,
+            quantity: form.quantity.trim(),
+            description: form.details,
+          })
+        }
       >
         <TextField
           id="proforma-name"
@@ -119,7 +117,7 @@ export function ProformaModal({ open, product, onClose }) {
           <span>Leave blank</span>
           <input tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={set("_gotcha")} />
         </label>
-      </RequestForm>
+      </WhatsAppQuotationForm>
     </Modal>
   );
 }

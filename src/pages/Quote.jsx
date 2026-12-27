@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { equipmentIds, serviceIds } from "../data/site.js";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { usePageMeta } from "../hooks/usePageMeta.js";
-import { RequestForm, TextField } from "../components/RequestForm.jsx";
+import { TextField } from "../components/RequestForm.jsx";
+import { WhatsAppQuotationForm } from "../components/WhatsAppQuotationForm.jsx";
+import { buildTopicQuotationMessage } from "../lib/quotationWhatsApp.js";
 
 function initialTopic(value) {
   if (serviceIds.includes(value)) return `service:${value}`;
@@ -11,8 +13,16 @@ function initialTopic(value) {
   return "";
 }
 
+function topicLabel(topic, copy) {
+  if (!topic) return "";
+  const [kind, id] = topic.split(":");
+  if (kind === "service" && copy.serviceItems[id]) return copy.serviceItems[id].title;
+  if (kind === "equipment" && copy.equipment.items[id]) return copy.equipment.items[id].title;
+  return topic;
+}
+
 export function Quote() {
-  const { copy } = useLanguage();
+  const { copy, lang } = useLanguage();
   usePageMeta(copy.quote.title, copy.meta.quote);
   const [params] = useSearchParams();
   const [form, setForm] = useState({
@@ -21,9 +31,12 @@ export function Quote() {
     email: "",
     phone: "",
     topic: initialTopic(params.get("topic") || ""),
+    quantity: "",
     details: "",
     _gotcha: "",
   });
+
+  const selectedLabel = useMemo(() => topicLabel(form.topic, copy), [form.topic, copy]);
 
   function set(key) {
     return (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -34,8 +47,7 @@ export function Quote() {
       <p className="eyebrow">{copy.quote.eyebrow}</p>
       <h1>{copy.quote.title}</h1>
       <p className="lede">{copy.quote.lede}</p>
-      <RequestForm
-        formType="quote"
+      <WhatsAppQuotationForm
         submitLabel={copy.quote.submit}
         canSubmit={() =>
           form.name.trim() &&
@@ -45,15 +57,17 @@ export function Quote() {
           form.details.trim() &&
           !form._gotcha
         }
-        collect={() => ({
-          name: form.name.trim(),
-          company: form.company.trim(),
-          email: form.email.trim(),
-          phone: form.phone.trim(),
-          topic: form.topic,
-          details: form.details.trim(),
-          _gotcha: form._gotcha,
-        })}
+        buildMessage={() =>
+          buildTopicQuotationMessage(lang, {
+            name: form.name.trim(),
+            company: form.company,
+            email: form.email.trim(),
+            phone: form.phone.trim(),
+            product: selectedLabel,
+            quantity: form.quantity,
+            description: form.details,
+          })
+        }
       >
         <TextField id="quote-name" label={copy.form.fullName} value={form.name} onChange={set("name")} required autoComplete="name" />
         <TextField id="quote-company" label={copy.form.companyOptional} value={form.company} onChange={set("company")} autoComplete="organization" />
@@ -83,6 +97,13 @@ export function Quote() {
           </select>
         </label>
         <TextField
+          id="quote-quantity"
+          label={copy.form.quantity}
+          value={form.quantity}
+          onChange={set("quantity")}
+          placeholder={copy.form.quantityPlaceholder}
+        />
+        <TextField
           id="quote-details"
           label={copy.quote.details}
           type="textarea"
@@ -95,7 +116,7 @@ export function Quote() {
           <span>Leave blank</span>
           <input tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={set("_gotcha")} />
         </label>
-      </RequestForm>
+      </WhatsAppQuotationForm>
     </section>
   );
 }

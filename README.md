@@ -10,24 +10,21 @@ Bilingual corporate website (Persian default, English via header switcher).
 
 ```bash
 npm install
-cp .env.example .env   # optional: Formspree form ID
 npm run dev
 ```
 
 Persian home: http://localhost:5173/fa  
 English home: http://localhost:5173/en
 
-## Formspree (contact, quotation, inquiry, proforma)
+## Quotation requests (WhatsApp)
 
-1. Create a form at [formspree.io](https://formspree.io).
-2. Set the notification email to **javaheriniloufar23@gmail.com**.
-3. Copy the form ID into `.env`:
+Product and quotation forms open WhatsApp with a pre-filled message. The customer must press **Send** in WhatsApp.
 
-   `VITE_FORMSPREE_FORM_ID=xxxxxxxx`
+WhatsApp number is configured in `src/config/whatsapp.js` (and mirrored in `src/data/site.js` for the floating button).
 
-4. For production, add the same name as a **GitHub repository secret** so the Pages workflow can inject it at build time.
+## Contact and business inquiry
 
-Without this variable, forms show a clear message and do not pretend to send mail.
+Contact and inquiry forms open the visitor’s email app with a pre-filled message to **javaheriniloufar23@gmail.com**.
 
 ## Deploy
 
@@ -41,5 +38,4 @@ git push origin main
 
 ## Company data
 
-Edit `src/data/site.js` for contact fields (phone, address, hours, WhatsApp, socials).  
-Edit `src/data/projects.js` for the project list.
+Edit `src/data/site.js` for phone, address, hours, and socials.

@@ -1,3 +1,4 @@
+import { whatsappNumber } from "../config/whatsapp.js";
 import { featuredProjectIds, projectCategories, projects as companyProjects } from "./projects.js";
 
 export { featuredProjectIds, projectCategories };
@@ -12,7 +13,7 @@ export const company = {
   email: "javaheriniloufar23@gmail.com",
   address: "",
   hours: "",
-  whatsapp: "",
+  whatsapp: whatsappNumber,
   socials: [],
 };
 
