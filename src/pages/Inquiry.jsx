@@ -18,6 +18,7 @@ export function Inquiry() {
     phone: "",
     purpose: purposes.includes(requested) ? requested : "",
     message: "",
+    _gotcha: "",
   });
 
   function set(key) {
@@ -30,21 +31,23 @@ export function Inquiry() {
       <h1>{copy.inquiry.title}</h1>
       <p className="lede">{copy.inquiry.lede}</p>
       <RequestForm
-        storageKey="parto-giti-inquiries"
+        formType="inquiry"
         submitLabel={copy.inquiry.submit}
-        canSubmit={() => form.name.trim() && form.email.trim() && form.purpose && form.message.trim()}
+        canSubmit={() =>
+          form.name.trim() && form.email.trim() && form.purpose && form.message.trim() && !form._gotcha
+        }
         collect={() => ({
-          type: "inquiry",
           name: form.name.trim(),
           company: form.company.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
           purpose: form.purpose,
           message: form.message.trim(),
+          _gotcha: form._gotcha,
         })}
       >
-        <TextField id="inquiry-name" label={copy.form.name} value={form.name} onChange={set("name")} required autoComplete="name" />
-        <TextField id="inquiry-company" label={copy.form.company} value={form.company} onChange={set("company")} autoComplete="organization" />
+        <TextField id="inquiry-name" label={copy.form.fullName} value={form.name} onChange={set("name")} required autoComplete="name" />
+        <TextField id="inquiry-company" label={copy.form.companyOptional} value={form.company} onChange={set("company")} autoComplete="organization" />
         <TextField id="inquiry-email" label={copy.form.email} type="email" value={form.email} onChange={set("email")} required autoComplete="email" />
         <TextField id="inquiry-phone" label={copy.form.phone} type="tel" value={form.phone} onChange={set("phone")} autoComplete="tel" />
         <label className="field" htmlFor="inquiry-purpose">
@@ -62,6 +65,10 @@ export function Inquiry() {
           </select>
         </label>
         <TextField id="inquiry-message" label={copy.form.message} type="textarea" value={form.message} onChange={set("message")} required />
+        <label className="honeypot" aria-hidden="true">
+          <span>Leave blank</span>
+          <input tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={set("_gotcha")} />
+        </label>
       </RequestForm>
     </section>
   );

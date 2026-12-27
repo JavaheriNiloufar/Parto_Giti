@@ -6,7 +6,7 @@ export function LocaleLink({ to = "/", ...rest }) {
   return <Link to={href(to)} {...rest} />;
 }
 
-export function LocaleNavLink({ to = "/", ...rest }) {
+export function LocaleNavLink({ to = "/", end, ...rest }) {
   const { href } = useLanguage();
-  return <NavLink to={href(to)} {...rest} />;
+  return <NavLink to={href(to)} end={end ?? to === "/"} {...rest} />;
 }

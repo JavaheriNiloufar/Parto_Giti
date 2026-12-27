@@ -22,6 +22,7 @@ export function Quote() {
     phone: "",
     topic: initialTopic(params.get("topic") || ""),
     details: "",
+    _gotcha: "",
   });
 
   function set(key) {
@@ -34,23 +35,28 @@ export function Quote() {
       <h1>{copy.quote.title}</h1>
       <p className="lede">{copy.quote.lede}</p>
       <RequestForm
-        storageKey="parto-giti-quotes"
+        formType="quote"
         submitLabel={copy.quote.submit}
         canSubmit={() =>
-          form.name.trim() && form.email.trim() && form.phone.trim() && form.topic && form.details.trim()
+          form.name.trim() &&
+          form.email.trim() &&
+          form.phone.trim() &&
+          form.topic &&
+          form.details.trim() &&
+          !form._gotcha
         }
         collect={() => ({
-          type: "quote",
           name: form.name.trim(),
           company: form.company.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
           topic: form.topic,
           details: form.details.trim(),
+          _gotcha: form._gotcha,
         })}
       >
-        <TextField id="quote-name" label={copy.form.name} value={form.name} onChange={set("name")} required autoComplete="name" />
-        <TextField id="quote-company" label={copy.form.company} value={form.company} onChange={set("company")} autoComplete="organization" />
+        <TextField id="quote-name" label={copy.form.fullName} value={form.name} onChange={set("name")} required autoComplete="name" />
+        <TextField id="quote-company" label={copy.form.companyOptional} value={form.company} onChange={set("company")} autoComplete="organization" />
         <TextField id="quote-email" label={copy.form.email} type="email" value={form.email} onChange={set("email")} required autoComplete="email" />
         <TextField id="quote-phone" label={copy.form.phone} type="tel" value={form.phone} onChange={set("phone")} required autoComplete="tel" />
         <label className="field" htmlFor="quote-topic">
@@ -85,6 +91,10 @@ export function Quote() {
           required
           placeholder={copy.quote.detailsPlaceholder}
         />
+        <label className="honeypot" aria-hidden="true">
+          <span>Leave blank</span>
+          <input tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={set("_gotcha")} />
+        </label>
       </RequestForm>
     </section>
   );

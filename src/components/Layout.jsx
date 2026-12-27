@@ -5,10 +5,11 @@ import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { LocaleLink, LocaleNavLink } from "./LocaleLink.jsx";
 
 const links = [
+  ["home", "/"],
+  ["about", "/about"],
   ["services", "/services"],
   ["equipment", "/equipment"],
   ["projects", "/projects"],
-  ["about", "/about"],
   ["contact", "/contact"],
 ];
 
@@ -65,8 +66,7 @@ export function Layout({ children }) {
         <LocaleLink to="/" className="brand">
           <span className="brand-mark" aria-hidden="true" />
           <span>
-            <span className="brand-name">{lang === "fa" ? company.shortFa : company.short}</span>
-            <span className="brand-legal">{lang === "fa" ? "اینترنشنال" : "International"}</span>
+            <span className="brand-name">{lang === "fa" ? company.nameFa : company.legalName}</span>
           </span>
         </LocaleLink>
         <button

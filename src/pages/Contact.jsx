@@ -8,7 +8,7 @@ import { RequestForm, TextField } from "../components/RequestForm.jsx";
 export function Contact() {
   const { copy } = useLanguage();
   usePageMeta(copy.nav.contact, copy.meta.contact);
-  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "", _gotcha: "" });
 
   function set(key) {
     return (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
@@ -61,22 +61,26 @@ export function Contact() {
         </div>
       </div>
       <RequestForm
-        storageKey="parto-giti-messages"
+        formType="contact"
         submitLabel={copy.form.submit}
-        canSubmit={() => form.name.trim() && form.email.trim() && form.message.trim()}
+        canSubmit={() => form.name.trim() && form.email.trim() && form.message.trim() && !form._gotcha}
         collect={() => ({
-          type: "contact",
           name: form.name.trim(),
           email: form.email.trim(),
           phone: form.phone.trim(),
           message: form.message.trim(),
+          _gotcha: form._gotcha,
         })}
       >
         <h2>{copy.contact.formTitle}</h2>
-        <TextField id="contact-name" label={copy.form.name} value={form.name} onChange={set("name")} required autoComplete="name" />
+        <TextField id="contact-name" label={copy.form.fullName} value={form.name} onChange={set("name")} required autoComplete="name" />
         <TextField id="contact-email" label={copy.form.email} type="email" value={form.email} onChange={set("email")} required autoComplete="email" />
         <TextField id="contact-phone" label={copy.form.phone} type="tel" value={form.phone} onChange={set("phone")} autoComplete="tel" />
         <TextField id="contact-message" label={copy.form.message} type="textarea" value={form.message} onChange={set("message")} required />
+        <label className="honeypot" aria-hidden="true">
+          <span>Leave blank</span>
+          <input tabIndex={-1} autoComplete="off" value={form._gotcha} onChange={set("_gotcha")} />
+        </label>
       </RequestForm>
     </section>
   );

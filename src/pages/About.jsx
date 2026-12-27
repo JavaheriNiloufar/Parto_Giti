@@ -28,7 +28,7 @@ export function About() {
       </div>
       <aside>
         <figure>
-          <img src={publicUrl("/images/infrastructure.jpg")} alt={copy.image.lines} />
+          <img src={publicUrl("/images/infrastructure.svg")} alt={copy.image.lines} />
         </figure>
         <div className="aside-note">
           <h2>{copy.about.asideTitle}</h2>

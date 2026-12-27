@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-label="Electrical infrastructure">
+  <rect width="900" height="560" fill="#12211c"/>
+  <path d="M0 420 H900" stroke="#8d8378" stroke-width="2"/>
+  <path d="M120 120 V420 M300 80 V420 M480 140 V420 M660 100 V420 M780 160 V420" stroke="#d8d0c3" stroke-width="4"/>
+  <path d="M120 180 H780 M120 260 H780 M120 340 H780" stroke="#c45c16" stroke-width="2" opacity="0.75"/>
+  <circle cx="300" cy="80" r="16" fill="#f0c27a"/>
+  <circle cx="660" cy="100" r="16" fill="#f0c27a"/>
+</svg>

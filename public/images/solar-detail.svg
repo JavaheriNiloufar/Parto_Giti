@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-label="Solar panels detail">
+  <rect width="900" height="640" fill="#152821"/>
+  <g fill="#1e3d31" stroke="#2d5b4a" stroke-width="2">
+    <rect x="60" y="80" width="220" height="140" rx="8"/><rect x="300" y="80" width="220" height="140" rx="8"/><rect x="540" y="80" width="220" height="140" rx="8"/>
+    <rect x="60" y="250" width="220" height="140" rx="8"/><rect x="300" y="250" width="220" height="140" rx="8"/><rect x="540" y="250" width="220" height="140" rx="8"/>
+    <rect x="60" y="420" width="220" height="140" rx="8"/><rect x="300" y="420" width="220" height="140" rx="8"/><rect x="540" y="420" width="220" height="140" rx="8"/>
+  </g>
+  <g stroke="#c45c16" stroke-width="3" opacity="0.7">
+    <line x1="60" y1="150" x2="760" y2="150"/><line x1="60" y1="320" x2="760" y2="320"/><line x1="60" y1="490" x2="760" y2="490"/>
+  </g>
+</svg>

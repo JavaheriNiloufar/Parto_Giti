@@ -1,12 +1,15 @@
-// Real contact details only. Empty fields are hidden on the site.
+import { featuredProjectIds, projectCategories, projects as companyProjects } from "./projects.js";
+
+export { featuredProjectIds, projectCategories };
+
 export const company = {
   legalName: "Parto Giti International Co.",
-  name: "Parto Giti International",
-  nameFa: "شرکت بین‌المللی پرتو گیتی",
+  name: "Parto Giti International Co.",
+  nameFa: "پرتوگیتی بین‌الملل",
   short: "Parto Giti",
-  shortFa: "پرتو گیتی",
+  shortFa: "پرتوگیتی",
   phone: "",
-  email: "",
+  email: "javaheriniloufar23@gmail.com",
   address: "",
   hours: "",
   whatsapp: "",
@@ -51,8 +54,7 @@ export const equipmentIcons = {
   network: "network",
 };
 
-// Add a project only after it has been verified. Do not insert sample work.
-export const projects = [];
+export const projects = companyProjects;
 
 export function publicUrl(path) {
   if (!path || /^https?:\/\//.test(path)) return path || "";
@@ -61,8 +63,18 @@ export function publicUrl(path) {
 
 export function localizePath(path, lang) {
   const [pathname, search] = String(path).split("?");
-  const bare = pathname.replace(/^\/fa(?=\/|$)/, "") || "/";
+  const bare = pathname.replace(/^\/(fa|en)(?=\/|$)/, "") || "/";
   const normalized = bare.startsWith("/") ? bare : `/${bare}`;
-  const localized = lang === "fa" ? (normalized === "/" ? "/fa" : `/fa${normalized}`) : normalized;
+  const prefix = lang === "fa" ? "/fa" : "/en";
+  const localized = normalized === "/" ? prefix : `${prefix}${normalized}`;
   return search ? `${localized}?${search}` : localized;
+}
+
+export function formatCapacity(mw, lang) {
+  const value = Number.isInteger(mw) ? String(mw) : String(mw);
+  if (lang === "fa") {
+    const persian = value.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]).replace(".", "٫");
+    return `${persian} مگاوات`;
+  }
+  return `${value} MW`;
 }

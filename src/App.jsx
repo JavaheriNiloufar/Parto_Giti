@@ -1,4 +1,4 @@
-import { Outlet, Route, Routes } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { LanguageProvider } from "./i18n/LanguageContext.jsx";
 import { Layout } from "./components/Layout.jsx";
 import { Home } from "./pages/Home.jsx";
@@ -15,11 +15,11 @@ import { NotFound } from "./pages/NotFound.jsx";
 function pages() {
   return [
     <Route key="home" index element={<Home />} />,
+    <Route key="about" path="about" element={<About />} />,
     <Route key="services" path="services" element={<Services />} />,
     <Route key="service" path="services/:id" element={<ServiceDetail />} />,
     <Route key="equipment" path="equipment" element={<Equipment />} />,
     <Route key="projects" path="projects" element={<Projects />} />,
-    <Route key="about" path="about" element={<About />} />,
     <Route key="contact" path="contact" element={<Contact />} />,
     <Route key="quote" path="quote" element={<Quote />} />,
     <Route key="inquiry" path="inquiry" element={<Inquiry />} />,
@@ -37,15 +37,22 @@ function Shell({ lang }) {
   );
 }
 
+function LegacyLocaleRedirect() {
+  const { pathname, search, hash } = useLocation();
+  return <Navigate to={`/fa${pathname}${search}${hash}`} replace />;
+}
+
 export default function App() {
   return (
     <Routes>
+      <Route path="/" element={<Navigate to="/fa" replace />} />
       <Route path="/fa" element={<Shell lang="fa" />}>
         {pages()}
       </Route>
-      <Route element={<Shell lang="en" />}>
+      <Route path="/en" element={<Shell lang="en" />}>
         {pages()}
       </Route>
+      <Route path="*" element={<LegacyLocaleRedirect />} />
     </Routes>
   );
 }
